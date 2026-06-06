@@ -1,26 +1,27 @@
+package com.abhishek.ticket_flow.entity;
+
+import com.abhishek.ticket_flow.entity.enums.Role;
 import jakarta.persistence.*;
 import lombok.Data;
 
-@Data
 @Entity
-@Table (name = "users")
-
+@Data
+@Table(name = "users")
 public class User {
 
-@Id
-@GeneratedValue(strategy = GenerationType.IDENTITY)
-private Long id;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
-@Column(nullable = false)
-private String name;
+    @Column(nullable = false)
+    private String name;
 
-@Column(nullable = false, unique = true)
-private String email;
+    @Column(unique = true, nullable = false)
+    private String email;
 
+    @Column(nullable = false)
+    private String password;
 
-@Column(nullable = false)
-private String password;
-
-@Enumerated(EnumType.STRING)
-private Role role;
+    @Enumerated(EnumType.STRING)
+    private Role role;
 }

@@ -1,3 +1,7 @@
+package com.abhishek.ticket_flow.entity;
+
+import com.abhishek.ticket_flow.entity.enums.TicketPriority;
+import com.abhishek.ticket_flow.entity.enums.TicketStatus;
 import jakarta.persistence.*;
 import lombok.Data;
 import org.hibernate.annotations.CreationTimestamp;
@@ -7,8 +11,8 @@ import java.time.LocalDateTime;
 @Entity
 @Data
 @Table(name = "tickets")
-
 public class Ticket {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -19,18 +23,19 @@ public class Ticket {
     @Column(length = 1000)
     private String description;
 
-    @Enumerated (EnumType.STRING)
+    @Enumerated(EnumType.STRING)
     private TicketStatus status = TicketStatus.OPEN;
 
-
-    @Enumrated(EnumType.STRING)
+    @Enumerated(EnumType.STRING)
     private TicketPriority priority;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "client_id", nullable = false)
+    private User client;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "agent_id")
     private User agent;
-
 
     @CreationTimestamp
     @Column(updatable = false)

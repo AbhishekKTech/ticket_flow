@@ -1,6 +1,6 @@
 package com.abhishek.ticket_flow.entity.enums;
 
-class TicketPriority {
+public enum TicketPriority {
     LOW,
     MEDIUM,
     HIGH,
