@@ -27,9 +27,9 @@ public class JwtUtil {
         .compact();
     }
 
-    private String extractEmail(String token) {
-        return extractClaim(token, Claims::getSubject);
-    }
+   public String extractEmail(String token) {
+    return extractClaim(token, Claims::getSubject);
+}
 
     public boolean isTokenValid(String token, String username){
         final String extractedEmail = extractEmail(token);
