@@ -25,14 +25,15 @@ public class SecurityConfig {
     @Autowired
     private CustomUserDetailsService userDetailsService;
 
-    // for  encrypt (hash) password
+    // Password ko encrypt (hash) karne ki machine
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
 
-    @Bean
+  @Bean
     public AuthenticationProvider authenticationProvider() {
+        // userDetailsService ab direct constructor ke bracket ke andar pass hoga
         DaoAuthenticationProvider authProvider = new DaoAuthenticationProvider(userDetailsService);
         authProvider.setPasswordEncoder(passwordEncoder());
         return authProvider;
@@ -47,15 +48,14 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
-            .csrf(csrf -> csrf.disable())
+            .csrf(csrf -> csrf.disable()) // API ke liye CSRF band karna hota hai
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/api/auth/**").permitAll() 
-                .anyRequest().authenticated() 
+                .requestMatchers("/api/auth/**").permitAll() // Login aur Register API bina token ke khulengi
+                .anyRequest().authenticated() // Baaki sab APIs ke liye token (ID card) chahiye
             )
-            .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)) 
+            .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)) // Server koi session yaad nahi rakhega
             .authenticationProvider(authenticationProvider())
-
-
+            // Har request se pehle hamara banaya hua Bouncer (JwtAuthFilter) khada kar do
             .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
 
         return http.build();
